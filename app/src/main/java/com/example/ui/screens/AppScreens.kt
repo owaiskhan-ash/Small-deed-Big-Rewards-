@@ -113,6 +113,11 @@ fun formatHadithText(translation: String): String {
     // Check if the translation already contains detailed narrator/source introductions
     val lower = trimmed.lowercase()
     if (lower.startsWith("abu umama") ||
+        lower.startsWith("abdullah") ||
+        lower.startsWith("mus'ab") ||
+        lower.startsWith("salim") ||
+        lower.startsWith("sahl") ||
+        lower.startsWith("al-bara") ||
         lower.startsWith("anas") ||
         lower.startsWith("haiwah") ||
         lower.startsWith("narrated") ||
