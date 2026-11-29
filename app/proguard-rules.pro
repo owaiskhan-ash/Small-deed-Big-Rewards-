@@ -5,12 +5,12 @@
 # For more details, see
 #   http://developer.android.com/guide/developing/tools/proguard.html
 
-# Keep data models
--keep class com.example.model.** { *; }
+# Keep DailyHadithWorker class name and constructor so persisted WorkManager
+# jobs continue working cleanly across app updates.
+-keep class com.example.worker.DailyHadithWorker {
+    public <init>(android.content.Context, androidx.work.WorkerParameters);
+}
 
-# WorkManager ProGuard rules
--keep class androidx.work.** { *; }
--keep class com.example.worker.** { *; }
-
-# Preserve line numbers for stack traces in release
+# Preserve line numbers for Play Console crash deobfuscation without exposing source filenames
 -keepattributes SourceFile,LineNumberTable
+-renamesourcefileattribute SourceFile
