@@ -15,4 +15,15 @@
 .cxx
 local.properties
 .env
-debug.keystore
+.env.*
+!.env.example
+
+# Private signing material (upload_certificate.pem is only a public certificate).
+*.keystore
+*.keystore.base64
+*.jks
+*.jks.base64
+*.p12
+*.pfx
+key.properties
+keystore.properties
