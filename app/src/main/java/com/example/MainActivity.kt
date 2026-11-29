@@ -20,6 +20,9 @@ import com.example.viewmodel.ActiveScreen
 import com.example.viewmodel.HadithViewModel
 import com.example.worker.DailyHadithWorker
 
+import android.graphics.Color as AndroidColor
+import androidx.activity.SystemBarStyle
+
 class MainActivity : ComponentActivity() {
 
   private val requestPermissionLauncher = registerForActivityResult(
@@ -40,8 +43,11 @@ class MainActivity : ComponentActivity() {
         requestPermissionLauncher.launch(android.Manifest.permission.POST_NOTIFICATIONS)
       }
     }
-    
+
     val initialHadithId = intent?.getIntExtra(DailyHadithWorker.EXTRA_HADITH_ID, -1) ?: -1
+    if (initialHadithId > 0) {
+      intent?.removeExtra(DailyHadithWorker.EXTRA_HADITH_ID)
+    }
 
     setContent {
       val viewModel: HadithViewModel = viewModel()
@@ -53,13 +59,23 @@ class MainActivity : ComponentActivity() {
       }
 
       val themeStr by viewModel.theme.collectAsState()
-      val isSystemDark = androidx.compose.foundation.isSystemInDarkTheme()
+      val isSystemDark = isSystemInDarkTheme()
       val darkTheme = when (themeStr) {
         "dark" -> true
         "light" -> false
         "white" -> false
         else -> isSystemDark
       }
+
+      LaunchedEffect(darkTheme) {
+        val barStyle = if (darkTheme) {
+          SystemBarStyle.dark(AndroidColor.TRANSPARENT)
+        } else {
+          SystemBarStyle.light(AndroidColor.TRANSPARENT, AndroidColor.TRANSPARENT)
+        }
+        enableEdgeToEdge(statusBarStyle = barStyle, navigationBarStyle = barStyle)
+      }
+
       MyApplicationTheme(themeStr = themeStr, darkTheme = darkTheme) {
         MainScreenContainer(viewModel = viewModel)
       }
@@ -71,6 +87,7 @@ class MainActivity : ComponentActivity() {
     setIntent(intent)
     val hadithId = intent.getIntExtra(DailyHadithWorker.EXTRA_HADITH_ID, -1)
     if (hadithId > 0) {
+      intent.removeExtra(DailyHadithWorker.EXTRA_HADITH_ID)
       val viewModel = androidx.lifecycle.ViewModelProvider(this)[HadithViewModel::class.java]
       viewModel.navigateTo(ActiveScreen.HADITH_DETAIL, detailId = hadithId)
     }

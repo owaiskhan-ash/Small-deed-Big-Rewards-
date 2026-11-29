@@ -13,9 +13,14 @@ import androidx.compose.animation.*
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.pager.HorizontalPager
+import androidx.compose.foundation.pager.rememberPagerState
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -31,12 +36,14 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.BuildConfig
 import com.example.R
 import com.example.data.HadithsData
 import com.example.model.Chapter
@@ -44,7 +51,6 @@ import com.example.model.Hadith
 import com.example.ui.components.DecorativeDiamond
 import com.example.ui.components.IslamicHeaderDecoration
 import com.example.ui.components.OrnamentalDivider
-import com.example.ui.components.onSwipeGesture
 import com.example.viewmodel.ActiveScreen
 import com.example.viewmodel.FilterChip
 import com.example.viewmodel.HadithViewModel
@@ -58,6 +64,9 @@ import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.draw.scale
 import androidx.compose.ui.composed
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
+import kotlin.math.roundToInt
 import java.util.Calendar
 
 fun Modifier.bounceClick(
@@ -112,7 +121,10 @@ fun formatHadithText(translation: String): String {
     
     // Check if the translation already contains detailed narrator/source introductions
     val lower = trimmed.lowercase()
-    if (lower.startsWith("abu umama") ||
+    if (lower.startsWith("the prophet") ||
+        lower.startsWith("the messenger") ||
+        lower.startsWith("allah's messenger") ||
+        lower.startsWith("abu umama") ||
         lower.startsWith("abdullah") ||
         lower.startsWith("mus'ab") ||
         lower.startsWith("salim") ||
@@ -131,9 +143,14 @@ fun formatHadithText(translation: String): String {
     ) {
         return trimmed
     }
-    
+
     if (trimmed.startsWith("•") || trimmed.startsWith("*")) {
         return "$prefix\n$trimmed"
+    }
+    if ((trimmed.startsWith("\"") && trimmed.endsWith("\"")) ||
+        (trimmed.startsWith("“") && trimmed.endsWith("”"))
+    ) {
+        return "$prefix $trimmed"
     }
     return "$prefix \"$trimmed\""
 }
@@ -217,7 +234,12 @@ fun MainScreenContainer(viewModel: HadithViewModel) {
                                 style = MaterialTheme.typography.titleLarge.copy(
                                     fontWeight = FontWeight.Bold,
                                     color = MaterialTheme.colorScheme.onBackground
-                                )
+                                ),
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                                modifier = Modifier
+                                    .weight(1f)
+                                    .padding(end = 8.dp)
                             )
 
                             if (currentScreen != ActiveScreen.BROWSE) {
@@ -676,12 +698,17 @@ fun BrowseScreen(viewModel: HadithViewModel, activeColor: Color) {
 
     // Filter logic
     val filteredHadiths = remember(searchQuery, filterChip, filterChapterId, favoriteHadiths, readHadiths) {
+        val trimmedQuery = searchQuery.trim()
+        val numericQuery = trimmedQuery.removePrefix("#")
         HadithsData.hadiths.filter { hadith ->
             // Search Query
-            val matchesSearch = hadith.title.contains(searchQuery, ignoreCase = true) ||
-                    hadith.translation.contains(searchQuery, ignoreCase = true) ||
-                    hadith.narrator.contains(searchQuery, ignoreCase = true) ||
-                    hadith.id.toString() == searchQuery
+            val matchesSearch = trimmedQuery.isEmpty() ||
+                    hadith.title.contains(trimmedQuery, ignoreCase = true) ||
+                    hadith.translation.contains(trimmedQuery, ignoreCase = true) ||
+                    hadith.arabicText.contains(trimmedQuery, ignoreCase = true) ||
+                    hadith.narrator.contains(trimmedQuery, ignoreCase = true) ||
+                    hadith.reference.contains(trimmedQuery, ignoreCase = true) ||
+                    hadith.id.toString() == numericQuery
 
             // Filter Chip
             val matchesChip = when (filterChip) {
@@ -707,7 +734,7 @@ fun BrowseScreen(viewModel: HadithViewModel, activeColor: Color) {
             OutlinedTextField(
                 value = searchQuery,
                 onValueChange = { viewModel.updateSearchQuery(it) },
-                placeholder = { Text("Search hadiths, narrators, translations...") },
+                placeholder = { Text("Search hadiths, narrators, #number...") },
                 leadingIcon = { Icon(Icons.Default.Search, contentDescription = "Search", tint = activeColor) },
                 trailingIcon = {
                     if (searchQuery.isNotEmpty()) {
@@ -726,7 +753,7 @@ fun BrowseScreen(viewModel: HadithViewModel, activeColor: Color) {
             )
         }
 
-        // Inline filters
+        // Inline filters (horizontally scrollable to prevent clipping on narrow screens / large fonts)
         Row(
             modifier = Modifier
                 .fillMaxWidth()
@@ -734,33 +761,38 @@ fun BrowseScreen(viewModel: HadithViewModel, activeColor: Color) {
             horizontalArrangement = Arrangement.spacedBy(8.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            FilterChip.entries.forEach { chip ->
-                val selected = filterChip == chip
-                SuggestionChip(
-                    onClick = { viewModel.updateFilterChip(chip) },
-                    label = {
-                        Text(
-                            text = when (chip) {
-                                FilterChip.ALL -> "All"
-                                FilterChip.UNREAD -> "Unread"
-                                FilterChip.FAVORITES -> "Favorites"
-                            },
-                            fontWeight = if (selected) FontWeight.Bold else FontWeight.Normal
+            Row(
+                modifier = Modifier
+                    .weight(1f)
+                    .horizontalScroll(rememberScrollState()),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                FilterChip.entries.forEach { chip ->
+                    val selected = filterChip == chip
+                    SuggestionChip(
+                        onClick = { viewModel.updateFilterChip(chip) },
+                        label = {
+                            Text(
+                                text = when (chip) {
+                                    FilterChip.ALL -> "All"
+                                    FilterChip.UNREAD -> "Unread"
+                                    FilterChip.FAVORITES -> "Favorites"
+                                },
+                                fontWeight = if (selected) FontWeight.Bold else FontWeight.Normal
+                            )
+                        },
+                        colors = SuggestionChipDefaults.suggestionChipColors(
+                            containerColor = if (selected) activeColor else Color.Transparent,
+                            labelColor = if (selected) Color.White else MaterialTheme.colorScheme.onBackground
+                        ),
+                        border = SuggestionChipDefaults.suggestionChipBorder(
+                            enabled = true,
+                            borderColor = if (selected) Color.Transparent else MaterialTheme.colorScheme.outline.copy(alpha = 0.3f)
                         )
-                    },
-                    colors = SuggestionChipDefaults.suggestionChipColors(
-                        containerColor = if (selected) activeColor else Color.Transparent,
-                        labelColor = if (selected) Color.White else MaterialTheme.colorScheme.onBackground
-                    ),
-                    border = SuggestionChipDefaults.suggestionChipBorder(
-                        enabled = true,
-                        borderColor = if (selected) Color.Transparent else MaterialTheme.colorScheme.outline.copy(alpha = 0.3f)
                     )
-                )
+                }
             }
-
-            // Space and Chapter dropdown
-            Spacer(modifier = Modifier.weight(1f))
 
             Box {
                 Button(
@@ -901,7 +933,10 @@ fun HadithRowItem(
                         style = MaterialTheme.typography.titleMedium.copy(
                             fontWeight = FontWeight.Bold,
                             fontFamily = FontFamily.Serif
-                        )
+                        ),
+                        maxLines = 2,
+                        overflow = TextOverflow.Ellipsis,
+                        modifier = Modifier.weight(1f, fill = false)
                     )
                     if (isRead) {
                         Spacer(modifier = Modifier.width(6.dp))
@@ -953,59 +988,69 @@ fun HadithRowItem(
 
 
 // -----------------------------------------------------------------
-// 3. HADITH DETAIL SCREEN
+// 3. HADITH DETAIL SCREEN (HorizontalPager + In-Reader Controls + Smart Auto-Read)
 // -----------------------------------------------------------------
-@Suppress("DEPRECATION")
 @Composable
 fun HadithDetailScreen(viewModel: HadithViewModel, activeColor: Color) {
     val activeId by viewModel.detailHadithId.collectAsState()
     val favorites by viewModel.favoriteHadithIds.collectAsState()
     val readStates by viewModel.readHadithIds.collectAsState()
 
-    // Config options from viewmodel
+    // Config options from ViewModel
     val fontSizeOpt by viewModel.fontSize.collectAsState()
     val arabicSizeOpt by viewModel.arabicSize.collectAsState()
     val fontStyleOpt by viewModel.fontStyle.collectAsState()
     val lineHeightOpt by viewModel.lineHeight.collectAsState()
     val showArabic by viewModel.showArabicEnabled.collectAsState()
     val showNarrator by viewModel.showNarratorEnabled.collectAsState()
-    val isAutoRead = viewModel.autoReadEnabled.collectAsState()
+    val isAutoRead by viewModel.autoReadEnabled.collectAsState()
 
     val context = LocalContext.current
+    val coroutineScope = rememberCoroutineScope()
 
-    val hadith = remember(activeId) {
-        HadithsData.hadiths.firstOrNull { it.id == activeId } ?: HadithsData.hadiths.firstOrNull() ?: Hadith(
-            id = 1,
-            chapter = 1,
-            chapterName = "The Sanctuary of Prayer",
-            title = "The Radiant Walk",
-            description = "Reward of walking to masjid on Friday",
-            arabicText = "مَنِ اغْتَسَلَ يَوْمَ الجُمُعَةِ وَغَسَّلَ وَبَكَّرَ وَابْتَكَرَ وَدَنَا وَاسْتَمَعَ وَأَنْصَتَ كَانَ لَهُ بِكُلِّ خُطْوَةٍ يَخْطُوهَا أَجْرُ سَنَةٍ صِيَامُهَا وَقِيَامُهَا",
-            translation = "Whoever performs Ghusl on Friday, goes early and arrives early, gets close and listens and is silent — there will be for him in every step he takes the reward of a year of fasting and standing in prayer.",
-            narrator = "Aws bin Aws",
-            reference = "Jami` at-Tirmidhi Hadith 496 | Sahih"
-        )
+    val hadiths = HadithsData.hadiths
+    val totalCount = hadiths.size.coerceAtLeast(1)
+    val initialPage = remember {
+        hadiths.indexOfFirst { it.id == activeId }.takeIf { it >= 0 } ?: 0
+    }
+    val pagerState = rememberPagerState(initialPage = initialPage) { totalCount }
+
+    // Modal bottom sheets for in-reader controls
+    var showAppearanceSheet by remember { mutableStateOf(false) }
+    var showQuickJumpSheet by remember { mutableStateOf(false) }
+
+    // Sync pager settled page -> ViewModel active hadith & last read
+    LaunchedEffect(pagerState.settledPage) {
+        val settledHadith = hadiths.getOrNull(pagerState.settledPage)
+        if (settledHadith != null) {
+            viewModel.updateActiveHadithFromPager(settledHadith.id)
+        }
     }
 
-    val isFav = favorites.contains(hadith.id)
-    val isRead = readStates.contains(hadith.id)
+    // Sync external activeId changes (e.g. notification deep link) -> pager
+    LaunchedEffect(activeId) {
+        val targetIndex = hadiths.indexOfFirst { it.id == activeId }
+        if (targetIndex >= 0 && targetIndex != pagerState.currentPage) {
+            if (kotlin.math.abs(targetIndex - pagerState.currentPage) <= 3) {
+                pagerState.animateScrollToPage(targetIndex)
+            } else {
+                pagerState.scrollToPage(targetIndex)
+            }
+        }
+    }
+
+    val currentHadith = hadiths.getOrNull(pagerState.currentPage) ?: hadiths.first()
+    val isCurrentFav = favorites.contains(currentHadith.id)
 
     // Tactile Favorite icon elastic scale animation
     val favScale by animateFloatAsState(
-        targetValue = if (isFav) 1.25f else 1.0f,
+        targetValue = if (isCurrentFav) 1.25f else 1.0f,
         animationSpec = spring(
             dampingRatio = Spring.DampingRatioMediumBouncy,
             stiffness = Spring.StiffnessLow
         ),
         label = "favoriteScalePulse"
     )
-
-    // Automatically mark read if option enabled on display
-    LaunchedEffect(hadith.id) {
-        if (isAutoRead.value) {
-            viewModel.markAsRead(hadith.id)
-        }
-    }
 
     val hadithFontFamily = if (fontStyleOpt == "serif") FontFamily.Serif else FontFamily.SansSerif
     val translationLineHeight = when (lineHeightOpt) {
@@ -1019,277 +1064,416 @@ fun HadithDetailScreen(viewModel: HadithViewModel, activeColor: Color) {
         modifier = Modifier
             .fillMaxSize()
             .background(MaterialTheme.colorScheme.background)
-            .onSwipeGesture(
-                onSwipeLeft = {
-                    if (hadith.id < 100) {
-                        viewModel.navigateTo(ActiveScreen.HADITH_DETAIL, detailId = hadith.id + 1)
-                    }
-                },
-                onSwipeRight = {
-                    if (hadith.id > 1) {
-                        viewModel.navigateTo(ActiveScreen.HADITH_DETAIL, detailId = hadith.id - 1)
-                    }
-                }
-            )
     ) {
-        // App top control bar
+        // App top control bar (Scaffold innerPadding already handles status bar insets)
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .statusBarsPadding()
-                .padding(horizontal = 8.dp, vertical = 8.dp),
+                .padding(horizontal = 8.dp, vertical = 6.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            IconButton(onClick = { viewModel.navigateBack() }) {
+            IconButton(
+                onClick = { viewModel.navigateBack() },
+                modifier = Modifier.testTag("reader_back_button")
+            ) {
                 Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back")
             }
+
             Spacer(modifier = Modifier.weight(1f))
-            Text(
-                text = "${hadith.id} / 100",
-                style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold)
-            )
-            Spacer(modifier = Modifier.weight(1f))
-            IconButton(onClick = { viewModel.toggleFavorite(hadith.id) }) {
+
+            // Interactive Quick Jump pill ("40 / 100 v")
+            Row(
+                modifier = Modifier
+                    .heightIn(min = 40.dp)
+                    .clip(RoundedCornerShape(20.dp))
+                    .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.7f))
+                    .border(
+                        1.dp,
+                        MaterialTheme.colorScheme.outline.copy(alpha = 0.4f),
+                        RoundedCornerShape(20.dp)
+                    )
+                    .clickable { showQuickJumpSheet = true }
+                    .padding(start = 14.dp, end = 8.dp, top = 6.dp, bottom = 6.dp)
+                    .testTag("quick_jump_button"),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(2.dp)
+            ) {
+                Text(
+                    text = "${currentHadith.id} / $totalCount",
+                    style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
+                    color = MaterialTheme.colorScheme.onSurface
+                )
                 Icon(
-                    imageVector = if (isFav) Icons.Default.Favorite else Icons.Default.FavoriteBorder,
+                    imageVector = Icons.Default.KeyboardArrowDown,
+                    contentDescription = "Jump to hadith",
+                    tint = activeColor,
+                    modifier = Modifier.size(18.dp)
+                )
+            }
+
+            Spacer(modifier = Modifier.weight(1f))
+
+            // In-Reader "Aa" Appearance Sheet trigger
+            Box(
+                modifier = Modifier
+                    .defaultMinSize(minWidth = 44.dp, minHeight = 40.dp)
+                    .clip(RoundedCornerShape(12.dp))
+                    .background(activeColor.copy(alpha = 0.12f))
+                    .clickable { showAppearanceSheet = true }
+                    .padding(horizontal = 10.dp, vertical = 8.dp)
+                    .testTag("reader_appearance_button"),
+                contentAlignment = Alignment.Center
+            ) {
+                Text(
+                    text = "Aa",
+                    fontSize = 14.sp,
+                    fontWeight = FontWeight.Bold,
+                    fontFamily = FontFamily.Serif,
+                    color = activeColor
+                )
+            }
+
+            Spacer(modifier = Modifier.width(2.dp))
+
+            IconButton(
+                onClick = { viewModel.toggleFavorite(currentHadith.id) },
+                modifier = Modifier.testTag("reader_favorite_button")
+            ) {
+                Icon(
+                    imageVector = if (isCurrentFav) Icons.Default.Favorite else Icons.Default.FavoriteBorder,
                     contentDescription = "Toggle favorite",
-                    tint = if (isFav) Color(0xFFE11D48) else MaterialTheme.colorScheme.onSurface,
+                    tint = if (isCurrentFav) Color(0xFFE11D48) else MaterialTheme.colorScheme.onSurface,
                     modifier = Modifier.scale(favScale)
                 )
             }
         }
 
-        // Reading Content body
-        LazyColumn(
+        // Subtle reading position bar across 1..100
+        LinearProgressIndicator(
+            progress = { currentHadith.id.toFloat() / totalCount.toFloat() },
             modifier = Modifier
+                .fillMaxWidth()
+                .height(2.dp),
+            color = activeColor,
+            trackColor = activeColor.copy(alpha = 0.12f)
+        )
+
+        // Smooth HorizontalPager with per-page scroll state & Smart Auto-Read
+        HorizontalPager(
+            state = pagerState,
+            key = { page -> hadiths[page].id },
+            modifier = Modifier
+                .fillMaxWidth()
                 .weight(1f)
-                .padding(horizontal = 20.dp),
-            horizontalAlignment = Alignment.CenterHorizontally,
-            contentPadding = PaddingValues(bottom = 24.dp)
-        ) {
-            item {
-                // Chapter color tag pill
-                val chapColor = getChapterColor(hadith.chapter)
-                Box(
-                    modifier = Modifier
-                        .clip(RoundedCornerShape(12.dp))
-                        .background(chapColor.copy(alpha = 0.12f))
-                        .padding(horizontal = 14.dp, vertical = 6.dp)
+        ) { pageIndex ->
+            val pageHadith = hadiths[pageIndex]
+            val isPageRead = readStates.contains(pageHadith.id)
+            val listState = rememberLazyListState()
+
+            // Reset scroll to top cleanly whenever leaving a scrolled page
+            LaunchedEffect(pagerState.settledPage) {
+                if (pagerState.settledPage != pageIndex &&
+                    (listState.firstVisibleItemIndex > 0 || listState.firstVisibleItemScrollOffset > 0)
                 ) {
+                    listState.scrollToItem(0)
+                }
+            }
+
+            // Detect when the reader has reached the end of the hadith (or short hadith fits on screen)
+            val hasReachedBottom by remember(listState) {
+                derivedStateOf { !listState.canScrollForward }
+            }
+
+            // Smart Auto-Read: only marks read after settling on this page and finishing reading
+            LaunchedEffect(pagerState.settledPage, isAutoRead, isPageRead, hasReachedBottom) {
+                if (isAutoRead && !isPageRead && pagerState.settledPage == pageIndex && hasReachedBottom) {
+                    val dwellMs = if (listState.canScrollBackward) 1500L else 2500L
+                    delay(dwellMs)
+                    if (pagerState.settledPage == pageIndex && !listState.canScrollForward) {
+                        viewModel.markAsRead(pageHadith.id)
+                    }
+                }
+            }
+
+            LazyColumn(
+                state = listState,
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(horizontal = 20.dp),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                contentPadding = PaddingValues(top = 12.dp, bottom = 24.dp)
+            ) {
+                item {
+                    // Chapter color tag pill
+                    val chapColor = getChapterColor(pageHadith.chapter)
+                    Box(
+                        modifier = Modifier
+                            .clip(RoundedCornerShape(12.dp))
+                            .background(chapColor.copy(alpha = 0.12f))
+                            .padding(horizontal = 14.dp, vertical = 6.dp)
+                    ) {
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(6.dp)
+                        ) {
+                            DecorativeDiamond(color = chapColor, modifier = Modifier.size(8.dp))
+                            Text(
+                                text = pageHadith.chapterName.uppercase(),
+                                fontSize = 11.sp,
+                                fontWeight = FontWeight.Bold,
+                                color = chapColor,
+                                letterSpacing = 1.sp
+                            )
+                        }
+                    }
+
+                    Spacer(modifier = Modifier.height(16.dp))
+
+                    // Hadith Title
+                    Text(
+                        text = pageHadith.title,
+                        style = MaterialTheme.typography.headlineMedium.copy(
+                            fontWeight = FontWeight.Bold,
+                            fontFamily = FontFamily.Serif
+                        ),
+                        textAlign = TextAlign.Center,
+                        color = MaterialTheme.colorScheme.onBackground
+                    )
+
+                    Spacer(modifier = Modifier.height(24.dp))
+
+                    // Arabic section
+                    if (showArabic && pageHadith.arabicText.isNotEmpty()) {
+                        Text(
+                            text = pageHadith.arabicText,
+                            fontSize = arabicSizeOpt.sp,
+                            fontFamily = FontFamily.Serif,
+                            lineHeight = (arabicSizeOpt * 1.8f).sp,
+                            fontWeight = FontWeight.Medium,
+                            textAlign = TextAlign.Right,
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(bottom = 24.dp)
+                        )
+
+                        OrnamentalDivider(color = chapColor, modifier = Modifier.padding(bottom = 24.dp))
+                    }
+
+                    // Translation
+                    Text(
+                        text = formatHadithText(pageHadith.translation),
+                        fontSize = fontSizeOpt.sp,
+                        fontFamily = hadithFontFamily,
+                        lineHeight = translationLineHeight,
+                        textAlign = TextAlign.Center,
+                        color = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.9f),
+                        modifier = Modifier.fillMaxWidth()
+                    )
+
+                    Spacer(modifier = Modifier.height(20.dp))
+
+                    // Optional Narrator
+                    if (showNarrator && pageHadith.narrator.isNotEmpty()) {
+                        Text(
+                            text = "Narrated by ${pageHadith.narrator}",
+                            style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Medium),
+                            color = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.6f),
+                            textAlign = TextAlign.Center
+                        )
+                    }
+
+                    Spacer(modifier = Modifier.height(8.dp))
+
+                    // Reference
                     Row(
                         verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(6.dp)
-                    ) {
-                        DecorativeDiamond(color = chapColor, modifier = Modifier.size(8.dp))
-                        Text(
-                            text = hadith.chapterName.uppercase(),
-                            fontSize = 11.sp,
-                            fontWeight = FontWeight.Bold,
-                            color = chapColor,
-                            letterSpacing = 1.sp
-                        )
-                    }
-                }
-
-                Spacer(modifier = Modifier.height(16.dp))
-
-                // Hadith Title
-                Text(
-                    text = hadith.title,
-                    style = MaterialTheme.typography.headlineMedium.copy(
-                        fontWeight = FontWeight.Bold,
-                        fontFamily = FontFamily.Serif
-                    ),
-                    textAlign = TextAlign.Center,
-                    color = MaterialTheme.colorScheme.onBackground
-                )
-
-                Spacer(modifier = Modifier.height(24.dp))
-
-                // Arabic section hidden toggles
-                if (showArabic && hadith.arabicText.isNotEmpty()) {
-                    Text(
-                        text = hadith.arabicText,
-                        fontSize = arabicSizeOpt.sp,
-                        fontFamily = FontFamily.Serif,
-                        lineHeight = (arabicSizeOpt * 1.8f).sp,
-                        fontWeight = FontWeight.Medium,
-                        textAlign = TextAlign.Right,
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(bottom = 24.dp)
-                    )
-
-                    OrnamentalDivider(color = chapColor, modifier = Modifier.padding(bottom = 24.dp))
-                }
-
-                // Translation
-                Text(
-                    text = formatHadithText(hadith.translation),
-                    fontSize = fontSizeOpt.sp,
-                    fontFamily = hadithFontFamily,
-                    lineHeight = translationLineHeight,
-                    textAlign = TextAlign.Center,
-                    color = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.9f),
-                    modifier = Modifier.fillMaxWidth()
-                )
-
-                Spacer(modifier = Modifier.height(20.dp))
-
-                // Optional Narrator
-                if (showNarrator && hadith.narrator.isNotEmpty()) {
-                    Text(
-                        text = "Narrated by ${hadith.narrator}",
-                        style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Medium),
-                        color = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.6f),
-                        textAlign = TextAlign.Center
-                    )
-                }
-
-                Spacer(modifier = Modifier.height(8.dp))
-
-                // Reference
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.Center,
-                    modifier = Modifier.fillMaxWidth()
-                ) {
-                    Icon(
-                        imageVector = Icons.Default.Star,
-                        contentDescription = "Book icon",
-                        tint = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.4f),
-                        modifier = Modifier.size(14.dp)
-                    )
-                    Spacer(modifier = Modifier.width(6.dp))
-                    Text(
-                        text = hadith.reference,
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.5f),
-                        textAlign = TextAlign.Center
-                    )
-                }
-
-                Spacer(modifier = Modifier.height(32.dp))
-
-                val markReadInteractionSource = remember { MutableInteractionSource() }
-                val shareInteractionSource = remember { MutableInteractionSource() }
-
-                // Action buttons: Copy / Share, Mark Read
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(12.dp)
-                ) {
-                    // Mark read
-                    Button(
-                        onClick = { viewModel.toggleRead(hadith.id) },
-                        interactionSource = markReadInteractionSource,
-                        colors = ButtonDefaults.buttonColors(
-                            containerColor = if (isRead) Color(0xFF059669).copy(alpha = 0.15f) else activeColor,
-                            contentColor = if (isRead) Color(0xFF059669) else Color.White
-                        ),
-                        shape = RoundedCornerShape(12.dp),
-                        modifier = Modifier
-                            .scalePress(markReadInteractionSource)
-                            .weight(1f)
+                        horizontalArrangement = Arrangement.Center,
+                        modifier = Modifier.fillMaxWidth()
                     ) {
                         Icon(
-                            imageVector = if (isRead) Icons.Default.CheckCircle else Icons.Default.Check,
-                            contentDescription = "Read mark"
+                            imageVector = Icons.Default.Star,
+                            contentDescription = "Source reference",
+                            tint = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.4f),
+                            modifier = Modifier.size(14.dp)
                         )
-                        Spacer(modifier = Modifier.width(8.dp))
+                        Spacer(modifier = Modifier.width(6.dp))
                         Text(
-                            text = if (isRead) "Read" else "Mark as Read",
-                            fontWeight = FontWeight.Bold
+                            text = pageHadith.reference,
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.5f),
+                            textAlign = TextAlign.Center
                         )
                     }
 
-                    // Share button copies to clipboard and opens system share dialog
-                    Button(
-                        onClick = {
-                            val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
-                            val formattedText = """
-                            |✨ SMALL DEEDS, BIG REWARDS ✨
-                            |Hadith #${hadith.id}: ${hadith.title}
-                            |Chapter: ${hadith.chapterName}
-                            |
-                            |${if (hadith.arabicText.isNotEmpty()) "${hadith.arabicText}\n" else ""}
-                            |${formatHadithText(hadith.translation)}
-                            |
-                            |— Narrated by ${hadith.narrator}
-                            |📚 Source: ${hadith.reference}
-                            """.trimMargin()
-                            val clip = ClipData.newPlainText("hadith_share", formattedText)
-                            clipboard.setPrimaryClip(clip)
+                    Spacer(modifier = Modifier.height(32.dp))
 
-                            viewModel.triggerHaptic()
+                    val markReadInteractionSource = remember { MutableInteractionSource() }
+                    val shareInteractionSource = remember { MutableInteractionSource() }
 
-                            val sendIntent = Intent().apply {
-                                action = Intent.ACTION_SEND
-                                putExtra(Intent.EXTRA_TEXT, formattedText)
-                                type = "text/plain"
-                            }
-                            val shareIntent = Intent.createChooser(sendIntent, "Share Hadith #${hadith.id}")
-                            try {
-                                context.startActivity(shareIntent)
-                            } catch (e: Exception) {
-                                Toast.makeText(context, "Hadith text copied to clipboard!", Toast.LENGTH_SHORT).show()
-                            }
-                        },
-                        interactionSource = shareInteractionSource,
-                        colors = ButtonDefaults.buttonColors(
-                            containerColor = MaterialTheme.colorScheme.surfaceVariant,
-                            contentColor = MaterialTheme.colorScheme.onSurfaceVariant
-                        ),
-                        shape = RoundedCornerShape(12.dp),
-                        modifier = Modifier.scalePress(shareInteractionSource)
+                    // Action buttons: Mark Read & Share
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(12.dp)
                     ) {
-                        Icon(Icons.Default.Share, contentDescription = "Share")
-                        Spacer(modifier = Modifier.width(8.dp))
-                        Text("Share", fontWeight = FontWeight.Bold)
-                    }
-                }
+                        Button(
+                            onClick = { viewModel.toggleRead(pageHadith.id) },
+                            interactionSource = markReadInteractionSource,
+                            colors = ButtonDefaults.buttonColors(
+                                containerColor = if (isPageRead) Color(0xFF059669).copy(alpha = 0.15f) else activeColor,
+                                contentColor = if (isPageRead) Color(0xFF059669) else Color.White
+                            ),
+                            shape = RoundedCornerShape(12.dp),
+                            modifier = Modifier
+                                .scalePress(markReadInteractionSource)
+                                .weight(1f)
+                                .testTag("mark_read_button")
+                        ) {
+                            Icon(
+                                imageVector = if (isPageRead) Icons.Default.CheckCircle else Icons.Default.Check,
+                                contentDescription = "Read mark"
+                            )
+                            Spacer(modifier = Modifier.width(8.dp))
+                            Text(
+                                text = if (isPageRead) "Read" else "Mark as Read",
+                                fontWeight = FontWeight.Bold
+                            )
+                        }
 
-                // Feature 4: Interactive Dhikr Practice Counter for specific user-requested Hadiths
-                if (hadith.id in listOf(20, 21, 26, 27, 29, 31, 37, 39, 41)) {
-                    Spacer(modifier = Modifier.height(24.dp))
-                    DhikrPracticeCounter(hadithId = hadith.id, viewModel = viewModel, activeColor = activeColor)
+                        Button(
+                            onClick = {
+                                val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
+                                val formattedText = """
+                                |✨ SMALL DEEDS, BIG REWARDS ✨
+                                |Hadith #${pageHadith.id}: ${pageHadith.title}
+                                |Chapter: ${pageHadith.chapterName}
+                                |
+                                |${if (pageHadith.arabicText.isNotEmpty()) "${pageHadith.arabicText}\n" else ""}
+                                |${formatHadithText(pageHadith.translation)}
+                                |
+                                |— Narrated by ${pageHadith.narrator}
+                                |📚 Source: ${pageHadith.reference}
+                                """.trimMargin()
+                                val clip = ClipData.newPlainText("hadith_share", formattedText)
+                                clipboard.setPrimaryClip(clip)
+
+                                viewModel.triggerHaptic()
+
+                                val sendIntent = Intent().apply {
+                                    action = Intent.ACTION_SEND
+                                    putExtra(Intent.EXTRA_TEXT, formattedText)
+                                    type = "text/plain"
+                                }
+                                val shareIntent = Intent.createChooser(sendIntent, "Share Hadith #${pageHadith.id}")
+                                try {
+                                    context.startActivity(shareIntent)
+                                } catch (e: Exception) {
+                                    Toast.makeText(context, "Hadith text copied to clipboard!", Toast.LENGTH_SHORT).show()
+                                }
+                            },
+                            interactionSource = shareInteractionSource,
+                            colors = ButtonDefaults.buttonColors(
+                                containerColor = MaterialTheme.colorScheme.surfaceVariant,
+                                contentColor = MaterialTheme.colorScheme.onSurfaceVariant
+                            ),
+                            shape = RoundedCornerShape(12.dp),
+                            modifier = Modifier
+                                .scalePress(shareInteractionSource)
+                                .testTag("share_hadith_button")
+                        ) {
+                            Icon(Icons.Default.Share, contentDescription = "Share")
+                            Spacer(modifier = Modifier.width(8.dp))
+                            Text("Share", fontWeight = FontWeight.Bold)
+                        }
+                    }
+
+                    // Feature 4: Interactive Dhikr Practice Counter for specific Hadiths
+                    if (pageHadith.id in listOf(20, 21, 26, 27, 29, 31, 37, 39, 41)) {
+                        Spacer(modifier = Modifier.height(24.dp))
+                        DhikrPracticeCounter(hadithId = pageHadith.id, viewModel = viewModel, activeColor = activeColor)
+                    }
                 }
             }
         }
 
-        // Bottom next/prev pager trigger buttons
+        // Bottom Previous / Next pager controls
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(16.dp),
-            horizontalArrangement = Arrangement.SpaceBetween
+                .padding(horizontal = 16.dp, vertical = 10.dp),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically
         ) {
             TextButton(
                 onClick = {
-                    if (hadith.id > 1) {
-                        viewModel.navigateTo(ActiveScreen.HADITH_DETAIL, detailId = hadith.id - 1)
+                    if (pagerState.currentPage > 0) {
+                        coroutineScope.launch {
+                            pagerState.animateScrollToPage(pagerState.currentPage - 1)
+                        }
                     }
                 },
-                enabled = hadith.id > 1
+                enabled = pagerState.currentPage > 0,
+                modifier = Modifier.testTag("reader_previous_button")
             ) {
                 Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = null)
                 Spacer(modifier = Modifier.width(6.dp))
                 Text("Previous", fontWeight = FontWeight.Bold)
             }
 
+            Text(
+                text = "Swipe to turn",
+                fontSize = 11.sp,
+                color = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.4f)
+            )
+
             TextButton(
                 onClick = {
-                    if (hadith.id < 100) {
-                        viewModel.navigateTo(ActiveScreen.HADITH_DETAIL, detailId = hadith.id + 1)
+                    if (pagerState.currentPage < totalCount - 1) {
+                        coroutineScope.launch {
+                            pagerState.animateScrollToPage(pagerState.currentPage + 1)
+                        }
                     }
                 },
-                enabled = hadith.id < 100
+                enabled = pagerState.currentPage < totalCount - 1,
+                modifier = Modifier.testTag("reader_next_button")
             ) {
                 Text("Next", fontWeight = FontWeight.Bold)
                 Spacer(modifier = Modifier.width(6.dp))
                 Icon(Icons.AutoMirrored.Filled.ArrowForward, contentDescription = null)
             }
         }
+    }
+
+    // In-reader "Aa" Appearance Sheet
+    if (showAppearanceSheet) {
+        ReaderAppearanceBottomSheet(
+            viewModel = viewModel,
+            activeColor = activeColor,
+            onDismiss = { showAppearanceSheet = false }
+        )
+    }
+
+    // Quick Jump ("X / 100") Sheet
+    if (showQuickJumpSheet) {
+        QuickJumpHadithBottomSheet(
+            currentHadithId = currentHadith.id,
+            readHadiths = readStates,
+            favorites = favorites,
+            activeColor = activeColor,
+            onSelectHadith = { targetId ->
+                showQuickJumpSheet = false
+                val targetIndex = hadiths.indexOfFirst { it.id == targetId }
+                if (targetIndex >= 0) {
+                    coroutineScope.launch {
+                        if (kotlin.math.abs(targetIndex - pagerState.currentPage) <= 3) {
+                            pagerState.animateScrollToPage(targetIndex)
+                        } else {
+                            pagerState.scrollToPage(targetIndex)
+                        }
+                    }
+                }
+            },
+            onDismiss = { showQuickJumpSheet = false }
+        )
     }
 }
 
@@ -1532,12 +1716,11 @@ fun ChapterViewScreen(viewModel: HadithViewModel, activeColor: Color) {
             .fillMaxSize()
             .background(MaterialTheme.colorScheme.background)
     ) {
-        // Custom header
+        // Custom header (Scaffold innerPadding already handles status bar insets)
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .statusBarsPadding()
-                .padding(horizontal = 8.dp, vertical = 8.dp),
+                .padding(horizontal = 8.dp, vertical = 6.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
             IconButton(onClick = { viewModel.navigateBack() }) {
@@ -1915,7 +2098,7 @@ fun SettingsScreen(viewModel: HadithViewModel, activeColor: Color) {
                                 Spacer(modifier = Modifier.height(4.dp))
 
                                 LinearProgressIndicator(
-                                    progress = { readCount.toFloat() / totalInChap },
+                                    progress = { if (totalInChap > 0) readCount.toFloat() / totalInChap else 0f },
                                     modifier = Modifier
                                         .fillMaxWidth()
                                         .height(4.dp)
@@ -1963,7 +2146,7 @@ fun SettingsScreen(viewModel: HadithViewModel, activeColor: Color) {
                     Slider(
                         value = if (fontSizeOpt == 14) 0f else if (fontSizeOpt == 16) 1f else if (fontSizeOpt == 18) 2f else 3f,
                         onValueChange = {
-                            val targetSize = when (it.toInt()) {
+                            val targetSize = when (it.roundToInt()) {
                                 0 -> 14
                                 1 -> 16
                                 2 -> 18
@@ -1987,11 +2170,11 @@ fun SettingsScreen(viewModel: HadithViewModel, activeColor: Color) {
                         horizontalArrangement = Arrangement.SpaceBetween
                     ) {
                         Text("Arabic Font Size", style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Bold))
-                        Text("${arabicSizeOpt}px", fontWeight = FontWeight.Bold, color = activeColor)
+                        Text("${arabicSizeOpt}sp", fontWeight = FontWeight.Bold, color = activeColor)
                     }
                     Slider(
                         value = arabicSizeOpt.toFloat(),
-                        onValueChange = { viewModel.updateArabicSize(it.toInt()) },
+                        onValueChange = { viewModel.updateArabicSize(it.roundToInt()) },
                         valueRange = 18f..32f,
                         colors = SliderDefaults.colors(
                             activeTrackColor = activeColor,
@@ -2230,7 +2413,7 @@ fun SettingsScreen(viewModel: HadithViewModel, activeColor: Color) {
                         viewModel.updateHaptic(it)
                     }
                     HorizontalDivider(color = MaterialTheme.colorScheme.outline.copy(alpha = 0.5f))
-                    TriggerOptionSwitchRow("Auto-mark as Read on Open", autoReadOn) {
+                    TriggerOptionSwitchRow("Smart Auto-Mark as Read", autoReadOn) {
                         viewModel.updateAutoRead(it)
                     }
                     HorizontalDivider(color = MaterialTheme.colorScheme.outline.copy(alpha = 0.5f))
@@ -2312,7 +2495,7 @@ fun SettingsScreen(viewModel: HadithViewModel, activeColor: Color) {
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
                 Text(
-                    text = "Small Deeds, Big Rewards v1.0.0",
+                    text = "Small Deeds, Big Rewards v${BuildConfig.VERSION_NAME}",
                     fontWeight = FontWeight.Bold,
                     fontSize = 12.sp,
                     color = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.6f)

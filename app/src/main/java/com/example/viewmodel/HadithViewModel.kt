@@ -160,11 +160,8 @@ class HadithViewModel(application: Application) : AndroidViewModel(application) 
                 _showNarratorEnabled.value = safePrefRead(true) { prefs?.getBoolean("smdr_show_narrator", true) ?: true }
                 val notifEnabled = safePrefRead(true) { prefs?.getBoolean("smdr_daily_notif", true) ?: true }
                 _dailyNotificationsEnabled.value = notifEnabled
-                if (notifEnabled) {
-                    com.example.worker.DailyHadithWorker.scheduleDailyNotification(getApplication())
-                }
                 
-                _lastReadId.value = safePrefRead(1) { prefs?.getInt("smdr_last_read", 1) ?: 1 }
+                _lastReadId.value = safePrefRead(1) { prefs?.getInt("smdr_last_read", 1) ?: 1 }.coerceIn(1, HadithsData.hadiths.size.coerceAtLeast(1))
 
                 val readIds = loadIntSet("smdr_read_hadiths")
                 val favoriteIds = loadIntSet("smdr_favorites")
@@ -199,12 +196,27 @@ class HadithViewModel(application: Application) : AndroidViewModel(application) 
             _currentScreen.value = screen
         }
         if (detailId != null) {
-            _detailHadithId.value = detailId
-            safeEdit { it.putInt("smdr_last_read", detailId) }
-            _lastReadId.value = detailId
+            val clampedId = detailId.coerceIn(1, HadithsData.hadiths.size.coerceAtLeast(1))
+            _detailHadithId.value = clampedId
+            safeEdit { it.putInt("smdr_last_read", clampedId) }
+            _lastReadId.value = clampedId
         }
         if (chapterId != null) {
             _selectedChapterId.value = chapterId
+        }
+    }
+
+    /**
+     * Lightweight active-hadith sync used by HorizontalPager when the user swipes pages.
+     */
+    fun updateActiveHadithFromPager(hadithId: Int) {
+        val clampedId = hadithId.coerceIn(1, HadithsData.hadiths.size.coerceAtLeast(1))
+        if (_detailHadithId.value != clampedId) {
+            _detailHadithId.value = clampedId
+        }
+        if (_lastReadId.value != clampedId) {
+            _lastReadId.value = clampedId
+            safeEdit { it.putInt("smdr_last_read", clampedId) }
         }
     }
 
@@ -275,7 +287,7 @@ class HadithViewModel(application: Application) : AndroidViewModel(application) 
         safeEdit { it.putBoolean("smdr_daily_notif", enabled) }
         val context = getApplication<Application>()
         if (enabled) {
-            com.example.worker.DailyHadithWorker.scheduleDailyNotification(context)
+            com.example.worker.DailyHadithWorker.scheduleDailyNotification(context, replaceExisting = true)
         } else {
             com.example.worker.DailyHadithWorker.cancelDailyNotification(context)
         }
@@ -392,17 +404,28 @@ class HadithViewModel(application: Application) : AndroidViewModel(application) 
         return list[index]
     }
 
+    private fun localEpochDay(calendar: Calendar): Long {
+        val millis = calendar.timeInMillis
+        val offset = calendar.timeZone.getOffset(millis)
+        return Math.floorDiv(millis + offset, 24L * 60L * 60L * 1000L)
+    }
+
     // Daily activity recording for streaks (Feature 5)
     fun recordActivityForToday() {
         val todayCalendar = Calendar.getInstance()
-        val todayEpochDay = todayCalendar.timeInMillis / (24L * 60L * 60L * 1000L)
+        val todayEpochDay = localEpochDay(todayCalendar)
         
         val lastEpochDay = safePrefRead(-1L) { prefs?.getLong("smdr_last_read_day", -1L) ?: -1L }
         val streak = safePrefRead(0) { prefs?.getInt("smdr_streak", 0) ?: 0 }
         
         val newStreak = when {
             lastEpochDay == todayEpochDay -> {
-                streak
+                val ensured = maxOf(streak, 1)
+                if (ensured != streak) {
+                    safeEdit { it.putInt("smdr_streak", ensured) }
+                }
+                _currentStreak.value = ensured
+                ensured
             }
             lastEpochDay == todayEpochDay - 1 -> {
                 val updated = streak + 1
@@ -428,7 +451,7 @@ class HadithViewModel(application: Application) : AndroidViewModel(application) 
 
     fun checkAndUpdateStreakOnStartup() {
         val todayCalendar = Calendar.getInstance()
-        val todayEpochDay = todayCalendar.timeInMillis / (24L * 60L * 60L * 1000L)
+        val todayEpochDay = localEpochDay(todayCalendar)
         
         val lastEpochDay = safePrefRead(-1L) { prefs?.getLong("smdr_last_read_day", -1L) ?: -1L }
         if (lastEpochDay != -1L) {

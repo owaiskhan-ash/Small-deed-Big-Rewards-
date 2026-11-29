@@ -142,8 +142,14 @@ class DailyHadithWorker(
 
         /**
          * Schedules a 24-hour periodic work request to trigger daily around 8:00 AM.
+         * Uses KEEP by default so normal app launches do not reset the next scheduled run.
          */
-        fun scheduleDailyNotification(context: Context, targetHour: Int = 8, targetMinute: Int = 0) {
+        fun scheduleDailyNotification(
+            context: Context,
+            targetHour: Int = 8,
+            targetMinute: Int = 0,
+            replaceExisting: Boolean = false
+        ) {
             val now = Calendar.getInstance()
             val target = Calendar.getInstance().apply {
                 set(Calendar.HOUR_OF_DAY, targetHour)
@@ -166,10 +172,16 @@ class DailyHadithWorker(
                 .addTag(WORK_NAME)
                 .build()
 
+            val policy = if (replaceExisting) {
+                ExistingPeriodicWorkPolicy.UPDATE
+            } else {
+                ExistingPeriodicWorkPolicy.KEEP
+            }
+
             try {
                 WorkManager.getInstance(context).enqueueUniquePeriodicWork(
                     WORK_NAME,
-                    ExistingPeriodicWorkPolicy.UPDATE,
+                    policy,
                     dailyWorkRequest
                 )
             } catch (e: Exception) {

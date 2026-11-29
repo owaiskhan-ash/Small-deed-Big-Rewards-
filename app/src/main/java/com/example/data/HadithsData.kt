@@ -33,7 +33,7 @@ object HadithsData {
             chapterName = "The Sanctuary of Prayer",
             title = "The Keys to the Eight Gates of Paradise",
             description = "THE MAGNIFICENT REWARD FOR TWO UNITS OF PRAYER AFTER ABLUTION",
-            arabicText = "كَانَتْ عَلَيْنَا رِعَايَةُ الإِبِلِ فَجَاءَتْ نَوْبَتِي فَرَوَّحْتُهَا بِعَشِيٍّ فَأَدْرَكْتُ رَسُولَ اللَّهِ صلى الله عليه وسلم قَائِمًا يُحَدِّثُ النَّاسَ فَأَدْرَكْتُ مِنْ قَوْلِهِ \"مَا مِنْ مُسْلِمٍ يَتَوَضَّأُ فَيُحْسِنُ وُضُوءَهُ ثُمَّ يَقُومُ فَيُصَلِّي رَكْعَتَيْنِ مُقْبِلٌ عَلَيْهِمَا بِقَلْبِهِ وَوَجْهِهِ إِلاَّ وَجَبَتْ لَهُ الْجَنَّةُ\" فَنَظَرْتُ فَإِذَا عُمَرُ قَالَ... \"مَا مِنْكُمْ مِنْ أَحَدٍ يَتَوَضَّأُ فَيُبْلِغُ - أَوْ فَيُسْبِغُ - الْوُضُوءَ ثُمَّ يَقُولُ أَشْهَدُ أَنْ لاَ إِلَهَ إِلاَّ اللَّهُ وَأَنَّ مُحَمَّدًا عَبْدُ اللَّهِ وَرَسُولُهُ إِلاَّ فُتِحَتْ لَهُ أَبْوَابُ الْجَنَّةِ الثَّمَانِيَةُ يَدْخُلُ مِنْ أَيِّهَا شَاءَ\"",
+            arabicText = "عَنْ عُقْبَةَ بْنِ عَامِرٍ، قَالَ كَانَتْ عَلَيْنَا رِعَايَةُ الإِبِلِ فَجَاءَتْ نَوْبَتِي فَرَوَّحْتُهَا بِعَشِيٍّ فَأَدْرَكْتُ رَسُولَ اللَّهِ صلى الله عليه وسلم قَائِمًا يُحَدِّثُ النَّاسَ فَأَدْرَكْتُ مِنْ قَوْلِهِ \" مَا مِنْ مُسْلِمٍ يَتَوَضَّأُ فَيُحْسِنُ وُضُوءَهُ ثُمَّ يَقُومُ فَيُصَلِّي رَكْعَتَيْنِ مُقْبِلٌ عَلَيْهِمَا بِقَلْبِهِ وَوَجْهِهِ إِلاَّ وَجَبَتْ لَهُ الْجَنَّةُ \" . قَالَ فَقُلْتُ مَا أَجْوَدَ هَذِهِ . فَإِذَا قَائِلٌ بَيْنَ يَدَىَّ يَقُولُ الَّتِي قَبْلَهَا أَجْوَدُ . فَنَظَرْتُ فَإِذَا عُمَرُ قَالَ إِنِّي قَدْ رَأَيْتُكَ جِئْتَ آنِفًا قَالَ \" مَا مِنْكُمْ مِنْ أَحَدٍ يَتَوَضَّأُ فَيُبْلِغُ - أَوْ فَيُسْبِغُ - الْوُضُوءَ ثُمَّ يَقُولُ أَشْهَدُ أَنْ لاَ إِلَهَ إِلاَّ اللَّهُ وَأَنَّ مُحَمَّدًا عَبْدُ اللَّهِ وَرَسُولُهُ إِلاَّ فُتِحَتْ لَهُ أَبْوَابُ الْجَنَّةِ الثَّمَانِيَةُ يَدْخُلُ مِنْ أَيِّهَا شَاءَ \" .",
             translation = "We were entrusted with the task of tending the camels. On my turn when I came back in the evening after grazing them in the pastures, I found Allah's Messenger (ﷺ) stand and address the people. I heard these words of his: If any Muslim performs ablution well, then stands and prays two rak'ahs setting about them with his heart as well as his face, Paradise would be guaranteed to him. I said: What a fine thing is this! And a narrator who was before me said: The first was better than even this. When I cast a glance, I saw that it was 'Umar who said: I see that you have just come and observed: If anyone amongst you performs the ablution, and then completes the ablution well and then says: I testify that there is no god but Allah and that Muhammad is the servant of Allah and His Messenger, the eight gates of Paradise would be opened for him and he may enter by whichever of them he wishes.",
             narrator = "'Uqba b. 'Amir",
             reference = "Sahih Muslim 234a"
@@ -66,7 +66,7 @@ object HadithsData {
             chapterName = "The Sanctuary of Prayer",
             title = "The Early Arrival",
             description = "REWARD OF OFFERING PRAYER IN CONGREGATION AND ARRIVING EARLY",
-            arabicText = "صَلاَةُ الرَّجُلِ فِي جَمَاعَةٍ تَزِيدُ عَلَى صَلاَتِهِ فِي بَيْتِهِ وَصَلاَتِهِ فِي سُوقِهِ خَمْسًا وَعِشْرِينَ دَرَجَةً... مَا دَامَ يَنتَظِرُ الصَّلَاةَ وَصَلَاةُ أَحَدِكُمْ مَا دَامَ فِي مَجْلِسِهِ الَّذِي صَلَّى فِيهِ تَقُولُ الْمَلَائِكَةُ اللَّهُمَّ اغْفِرْ لَهُ اللَّهُمَّ ارْحَمْهُ مَا لَمْ يُحْدِثْ",
+            arabicText = "عَنِ النَّبِيِّ صلى الله عليه وسلم قَالَ \" صَلاَةُ الْجَمِيعِ تَزِيدُ عَلَى صَلاَتِهِ فِي بَيْتِهِ، وَصَلاَتِهِ فِي سُوقِهِ خَمْسًا وَعِشْرِينَ دَرَجَةً، فَإِنَّ أَحَدَكُمْ إِذَا تَوَضَّأَ فَأَحْسَنَ وَأَتَى الْمَسْجِدَ، لاَ يُرِيدُ إِلاَّ الصَّلاَةَ، لَمْ يَخْطُ خُطْوَةً إِلاَّ رَفَعَهُ اللَّهُ بِهَا دَرَجَةً، وَحَطَّ عَنْهُ خَطِيئَةً، حَتَّى يَدْخُلَ الْمَسْجِدَ، وَإِذَا دَخَلَ الْمَسْجِدَ كَانَ فِي صَلاَةٍ مَا كَانَتْ تَحْبِسُهُ، وَتُصَلِّي ـ يَعْنِي عَلَيْهِ ـ الْمَلاَئِكَةُ مَا دَامَ فِي مَجْلِسِهِ الَّذِي يُصَلِّي فِيهِ اللَّهُمَّ اغْفِرْ لَهُ، اللَّهُمَّ ارْحَمْهُ، مَا لَمْ يُحْدِثْ فِيهِ \".\n\nعَنِ النَّبِيِّ صلى الله عليه وسلم قَالَ \" إِنَّ أَحَدَكُمْ فِي صَلاَةٍ مَا دَامَتِ الصَّلاَةُ تَحْبِسُهُ، وَالْمَلاَئِكَةُ تَقُولُ اللَّهُمَّ اغْفِرْ لَهُ وَارْحَمْهُ. مَا لَمْ يَقُمْ مِنْ صَلاَتِهِ أَوْ يُحْدِثْ \".",
             translation = "The prayer offered in congregation is twenty five times more superior (in reward) to the prayer offered alone in one's house or in a business center, because if one performs ablution and does it perfectly, and then proceeds to the mosque with the sole intention of praying, then for each step which he takes towards the mosque, Allah upgrades him a degree in reward and (forgives) crosses out one sin till he enters the mosque. When he enters the mosque he is considered in prayer as long as he is waiting for the prayer and the angels keep on asking for Allah's forgiveness for him and they keep on saying: 'O Allah! Be Merciful to him, O Allah! Forgive him, as long as he keeps on sitting at his praying place and does not pass wind.\n\nAs long as any-one of you is waiting for the prayer, he is considered to be praying actually, and the angels say, 'O Allah! Be merciful to him and forgive him', unless he leaves his place of praying or passes wind (i.e. breaks his ablution).",
             narrator = "Abu Huraira",
             reference = "Sahih al-Bukhari, 477 & Sahih al-Bukhari 3229"
@@ -77,7 +77,7 @@ object HadithsData {
             chapterName = "The Sanctuary of Prayer",
             title = "The Race for Excellence",
             description = "WHY BELIEVERS WOULD CRAWL FOR THE CONGREGATIONAL PRAYER IN FIRST ROW",
-            arabicText = "لَوْ يَعْلَمُ النَّاسُ مَا فِي النِّدَاءِ وَالصَّفِّ الأَوَّلِ ثُمَّ لَمْ يَجِدُوا إِلاَّ أَنْ يَسْتَهِمُوا عَلَيْهِ لاَسْتَهَمُوا... وَلَوْ يَعْلَمُونَ مَا فِي الْعَتَمَةِ وَالصُّبْحِ لأَتَوْهُمَا وَلَوْ حَبْوًا... لَوْ يَعْلَمُونَ مَا فِي الصَّفِّ الْأَوَّلِ لَكَانَتْ قُرْعَةٌ",
+            arabicText = "أَنَّ رَسُولَ اللَّهِ صلى الله عليه وسلم قَالَ \" لَوْ يَعْلَمُ النَّاسُ مَا فِي النِّدَاءِ وَالصَّفِّ الأَوَّلِ، ثُمَّ لَمْ يَجِدُوا إِلاَّ أَنْ يَسْتَهِمُوا عَلَيْهِ لاَسْتَهَمُوا، وَلَوْ يَعْلَمُونَ مَا فِي التَّهْجِيرِ لاَسْتَبَقُوا إِلَيْهِ، وَلَوْ يَعْلَمُونَ مَا فِي الْعَتَمَةِ وَالصُّبْحِ لأَتَوْهُمَا وَلَوْ حَبْوًا \".\n\nقَالَ رَسُولُ اللَّهِ ـ صلى الله عليه وسلم ـ \" لَوْ يَعْلَمُونَ مَا فِي الصَّفِّ الأَوَّلِ لَكَانَتْ قُرْعَةً \" .",
             translation = "If the people knew the reward for pronouncing the Adhan and for standing in the first row (in congregational prayers) and found no other way to get that except by drawing lots they would draw lots, and if they knew the reward of the Zuhr prayer (in the early moments of its stated time) they would race for it (go early) and if they knew the reward of `Isha' and Fajr (morning) prayers in congregation, they would come to offer them even if they had to crawl.\n\nIf they knew what (goodness) there is in the first row, they would cast lots for it.",
             narrator = "Abu Huraira",
             reference = "Sahih al-Bukhari, 615 & Sunan Ibn Majah 998 (Sahih - Shaykh Al-Albani)"
@@ -627,7 +627,7 @@ object HadithsData {
             chapterName = "Ethics, Character & Social Grace",
             title = "Clearing the Path",
             description = "REMOVING OBSTACLES FROM THE ROAD.",
-            arabicText = "بَيْنَمَا رَجُلٌ يَمْشِي بِطَرِيقٍ وَجَدَ غُصْنَ شَوْكٍ عَلَى الطَّرِيقِ فَأَخَّرَهُ فَشَكَرَ اللَّهُ لَهُ فَغَفَرَ لَهُ... الْإِيمَانُ بِضْعٌ وَسَبْعُونَ شُعْبَةً أَفْضَلُهَا لَا إِلَهَ إِلَّا اللَّهُ وَأَدْنَاهَا إِمَاطَةُ الْأَذَى عَنِ الطَّرِيقِ",
+            arabicText = "أَنَّ رَسُولَ اللَّهِ صلى الله عليه وسلم قَالَ \" بَيْنَمَا رَجُلٌ يَمْشِي بِطَرِيقٍ وَجَدَ غُصْنَ شَوْكٍ عَلَى الطَّرِيقِ فَأَخَّرَهُ، فَشَكَرَ اللَّهُ لَهُ، فَغَفَرَ لَهُ \". ثُمَّ قَالَ \" الشُّهَدَاءُ خَمْسَةٌ الْمَطْعُونُ، وَالْمَبْطُونُ، وَالْغَرِيقُ، وَصَاحِبُ الْهَدْمِ، وَالشَّهِيدُ فِي سَبِيلِ اللَّهِ \". وَقَالَ \" لَوْ يَعْلَمُ النَّاسُ مَا فِي النِّدَاءِ وَالصَّفِّ الأَوَّلِ ثُمَّ لَمْ يَجِدُوا إِلاَّ أَنْ يَسْتَهِمُوا لاَسْتَهَمُوا عَلَيْهِ \". \" وَلَوْ يَعْلَمُونَ مَا فِي التَّهْجِيرِ لاَسْتَبَقُوا إِلَيْهِ، وَلَوْ يَعْلَمُونَ مَا فِي الْعَتَمَةِ وَالصُّبْحِ لأَتَوْهُمَا وَلَوْ حَبْوًا \"",
             translation = "Part 1:\nAbu Huraira reported Allah's Messenger (ﷺ) as saying that he saw a person enjoying himself in Paradise because of the tree that he cut from the path which was a source of inconvenience to the people.\n\nThen the Prophet (ﷺ) said, \"Five are martyrs: One who dies of plague, one who dies of an Abdominal disease, one who dies of drowning, one who is buried alive (and) dies and one who is killed in Allah's cause.\" (The Prophet (ﷺ) further said, \"If the people knew the reward for pronouncing the Adhan and for standing in the first row (in the congregational prayer) and found no other way to get it except by drawing lots they would do so, and if they knew the reward of offering the Zuhr prayer early (in its stated time), they would race for it and if they knew the reward for `Isha' and Fajr prayers in congregation, they would attend them even if they were to crawl.\"\nReference : Sahih Bukhari 652, 653, 654\n\nPart 2:\nAbu Hurairah reported the Messenger of Allah (May peace be upon him) as saying :\nFaith has over seventy branches, the most excellent of which is the declaration that there is no god but Allah, and the humblest of which is the removal of a bone from the road. And modesty is a branch of faith.\nReference :- Sunan Abi Dawud 4676 (Graded as authentic (Saheeh) by Shaykh al-Albani).",
             narrator = "Abu Huraira",
             reference = "Sahih Bukhari 652, 653, 654 & Sunan Abi Dawud 4676"
@@ -671,7 +671,7 @@ object HadithsData {
             chapterName = "Ethics, Character & Social Grace",
             title = "A Brother’s Shield",
             description = "PROTECTING HONOR IN A BROTHER'S ABSENCE.",
-            arabicText = "مَنْ رَدَّ عَنْ عِرْضِ أَخِيهِ رَدَّ اللَّهُ عَنْ وَجْهِهِ النَّارَ يَوْمَ الْقِيَامَةِ... مَنْ ذَبَّ عَنْ لَحْمِ أَخِيهِ بِالْغِيبَةِ كَانَ حَقًّا عَلَى اللَّهِ أَنْ يُعْتِيقَهُ مِنَ النَّارِ",
+            arabicText = "عَنِ النَّبِيِّ صلى الله عليه وسلم قَالَ \" مَنْ رَدَّ عَنْ عِرْضِ أَخِيهِ رَدَّ اللَّهُ عَنْ وَجْهِهِ النَّارَ يَوْمَ الْقِيَامَةِ \"\n\n\" مَنْ ذَبَّ عَنْ لَحْمِ أَخِيهِ بِالْغَيْبَةِ، كَانَ حَقًّا عَلَى اللَّهِ أَنْ يُعْتِقَهُ مِنَ النَّارِ \"",
             translation = "Whoever protects his brother's honor, Allah protects his face from the Fire on the Day of Resurrection.\n\nHe who defends his brother in his absence against people who are backbiting him, Allaah will free him from the Hellfire.",
             narrator = "Abu Ad-Darda & Asmaa",
             reference = "Jami` at-Tirmidhi 1931 & Sahih al-Jami' (Al-Albani): 6240"
@@ -693,7 +693,7 @@ object HadithsData {
             chapterName = "Ethics, Character & Social Grace",
             title = "Mercy to the Mute",
             description = "REWARDS FOR KINDNESS TO ANIMALS.",
-            arabicText = "مَنْ رَحِمَ وَلَوْ ذَبِيحَةً رَحِمَهُ اللَّهُ يَوْمَ الْقِيَامَةِ... الرَّاحِمُونَ يَرْحَمُهُمُ الرَّحْمَنُ ارْحَمُوا مَنْ فِي الْأَرْضِ يَرْحَمْكُمْ مَنْ فِي السَّمَاءِ",
+            arabicText = "عَنْ أَبِي أُمَامَةَ رَضِيَ اللَّهُ عَنْهُ، أَنَّ رَسُولَ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ قَالَ: \" مَنْ رَحِمَ - وَلَوْ ذَبِيحَةً - رَحِمَهُ اللَّهُ يَوْمَ الْقِيَامَةِ \"\n\nعَنْ عَبْدِ اللَّهِ بْنِ عَمْرٍو رَضِيَ اللَّهُ عَنْهُمَا قَالَ: قَالَ رَسُولُ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ: \" الرَّاحِمُونَ يَرْحَمُهُمُ الرَّحْمَنُ، ارْحَمُوا مَنْ فِي الأَرْضِ يَرْحَمْكُمْ مَنْ فِي السَّمَاءِ \"",
             translation = "Anyone who shows mercy, even to an animal meant for slaughtering, will be shown mercy by Allah on the Day of Rising.\n\nThe Compassionate One has mercy on those who are merciful. If you show mercy to those who are on the earth, He Who is in the heaven will show mercy to you.",
             narrator = "Abu Umamah & Abdullah ibn Amr",
             reference = "Al-Adab Al-Mufrad 381 & Sunan Abi Dawud 4941"
@@ -726,7 +726,7 @@ object HadithsData {
             chapterName = "Ethics, Character & Social Grace",
             title = "Nearest to Allah",
             description = "THE REWARD OF INITIATING THE SALAAM.",
-            arabicText = "إِنَّ أَوْلَى النَّاسِ بِاللَّهِ مَنْ بَدَأَهُمْ بِالسَّلَامِ... يَا أَيُّهَا النَّاسُ أَفْشُوا السَّلَامَ وَأَطْعِمُوا الطَّعَامَ وَصَلُّوا بِاللَّيْلِ وَالنَّاسُ نِيَامٌ تَدْخُلُوا الْجَنَّةَ بِسَلَامٍ",
+            arabicText = "عَنْ أَبِي أُمَامَةَ رَضِيَ اللَّهُ عَنْهُ قَالَ: قَالَ رَسُولُ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ: \" إِنَّ أَوْلَى النَّاسِ بِاللَّهِ مَنْ بَدَأَهُمْ بِالسَّلَامِ \"\n\n\" أَيُّهَا النَّاسُ أَفْشُوا السَّلاَمَ وَأَطْعِمُوا الطَّعَامَ وَصَلُّوا وَالنَّاسُ نِيَامٌ تَدْخُلُونَ الْجَنَّةَ بِسَلاَمٍ \"",
             translation = "Those who are nearest to Allah are they who are first to give a salutation.\n\nVerily, among the deeds which necessitate [Allah’s] forgiveness are spreading salam and using kind words.\n\nO people, extend greetings (saying Salam to each other), keep relations with your kin, provide food (to people) and pray at night when people are asleep and you will enter Paradise in peace.",
             narrator = "Abu Umamah, Abu Shurayh & Abdullah bin Salam",
             reference = "Sunan Abi Dawud 5197, Silsilah al-Ahadith al-Sahihah No. 1035, Jami` at-Tirmidhi 2485"
@@ -770,7 +770,7 @@ object HadithsData {
             chapterName = "Ethics, Character & Social Grace",
             title = "Leniency in Trade",
             description = "KINDNESS IN BUYING AND SELLING.",
-            arabicText = "أَدْخَلَ اللَّهُ الْجَنَّةَ رَجُلًا كَانَ سَهْلًا بَائِعًا وَمُشْتَرِيًا... رَحِمَ اللَّهُ رَجُلًا سَمْحًا إِذَا بَاعَ وَإِذَا اشْتَرَى وَإِذَا اقْتَضَى",
+            arabicText = "قَالَ رَسُولُ اللَّهِ ـ صلى الله عليه وسلم ـ \" أَدْخَلَ اللَّهُ رَجُلاً الْجَنَّةَ كَانَ سَهْلاً بَائِعًا وَمُشْتَرِيًا \"\n\nأَنَّ رَسُولَ اللَّهِ صلى الله عليه وسلم قَالَ \" رَحِمَ اللَّهُ رَجُلاً سَمْحًا إِذَا بَاعَ، وَإِذَا اشْتَرَى، وَإِذَا اقْتَضَى \".",
             translation = "Allah will admit to Paradise a man who was lenient when he sold and when he bought.\n\nMay Allah's mercy be on him who is lenient in his buying, selling, and in demanding back his money.",
             narrator = "Uthman bin ‘Affan & Jabir bin `Abdullah",
             reference = "Sunan Ibn Majah 2202 & Sahih Al Bukhari 2076"
@@ -792,7 +792,7 @@ object HadithsData {
             chapterName = "Fasting & Charity (Sadaqa)",
             title = "The White Days",
             description = "FASTING THREE DAYS OF EVERY MONTH.",
-            arabicText = "صِيَامُ ثَلَاثَةِ أَيَّامٍ مِنْ كُلِّ شَهْرٍ صِيَامُ الدَّهْرِ وَأَيَّامُ الْبِيضِ ثَلَاثَ عَشْرَةَ وَأَرْبَعَ عَشْرَةَ وَخَمْسَ عَشْرَةَ... صَوْمُ ثَلَاثَةِ أَيَّامٍ مِنْ كُلِّ شَهْرٍ يُذْهِبُ وَحَرَ الصَّدْرِ",
+            arabicText = "عَنِ النَّبِيِّ صلى الله عليه وسلم قَالَ \" صِيَامُ ثَلاَثَةِ أَيَّامٍ مِنْ كُلِّ شَهْرٍ صِيَامُ الدَّهْرِ وَأَيَّامُ الْبِيضِ صَبِيحَةَ ثَلاَثَ عَشْرَةَ وَأَرْبَعَ عَشْرَةَ وَخَمْسَ عَشْرَةَ \"\n\nأَلاَ أُخْبِرُكُمْ بِمَا يُذْهِبُ وَحَرَ الصَّدْرِ صَوْمُ ثَلاَثَةِ أَيَّامٍ مِنْ كُلِّ شَهْرٍ",
             translation = "Fasting three days of each month is fasting for a lifetime, and the shining days of Al-Bid, the thirteenth, fourteenth and fifteenth.\n\nShall I tell you about what will rid the heart of impurities? Fasting three days of every month.",
             narrator = "Jarir bin 'Abdullah & Amr ibn Shurahbil",
             reference = "Sunan an-Nasa'i 2420 & Sunan al-Nasai 2385 Grade: Sahih"
@@ -836,7 +836,7 @@ object HadithsData {
             chapterName = "Fasting & Charity (Sadaqa)",
             title = "The Continuous Flow",
             description = "GENERAL VIRTUES OF SADAQA.",
-            arabicText = "مَنْ تَصَدَّقَ بِعَدْلِ تَمْرَةٍ مِنْ كَسْبٍ طَيِّبٍ وَلَا يَقْبَلُ اللَّهُ إِلَّا الطَّيِّبَ فَإِنَّ اللَّهَ يَتَقَبَّلُهَا بِيَمِينِهِ ثُمَّ يُرَبِّيهَا لِصَاحِبِهِ كَمَا يُرَبِّي أَحَدُكُمْ فَلُوَّهُ حَتَّى تَكُونَ مِثْلَ الْجَبَلِ... إِذَا أَنْفَقَتِ الْمَرْأَةُ مِنْ طَعَامِ بَيْتِهَا غَيْرَ مُفْسِدَةٍ... كُلُّ امْرِئٍ فِي ظِلِّ صَدَقَتِهِ حَتَّى يُفْصَلَ بَيْنَ النَّاسِ",
+            arabicText = "قَالَ رَسُولُ اللَّهِ صلى الله عليه وسلم \" مَنْ تَصَدَّقَ بِعَدْلِ تَمْرَةٍ مِنْ كَسْبٍ طَيِّبٍ ـ وَلاَ يَقْبَلُ اللَّهُ إِلاَّ الطَّيِّبَ ـ وَإِنَّ اللَّهَ يَتَقَبَّلُهَا بِيَمِينِهِ، ثُمَّ يُرَبِّيهَا لِصَاحِبِهِ كَمَا يُرَبِّي أَحَدُكُمْ فَلُوَّهُ حَتَّى تَكُونَ مِثْلَ الْجَبَلِ \"\n\nقَالَ رَسُولُ اللَّهِ صلى الله عليه وسلم \" إِذَا أَنْفَقَتِ الْمَرْأَةُ مِنْ طَعَامِ بَيْتِهَا غَيْرَ مُفْسِدَةٍ كَانَ لَهَا أَجْرُهَا بِمَا أَنْفَقَتْ وَلِزَوْجِهَا أَجْرُهُ بِمَا كَسَبَ، وَلِلْخَازِنِ مِثْلُ ذَلِكَ، لاَ يَنْقُصُ بَعْضُهُمْ أَجْرَ بَعْضٍ شَيْئًا \".\n\nقَالَ رَسُولُ اللَّهِ صلى الله عليه وسلم \" تَبَسُّمُكَ فِي وَجْهِ أَخِيكَ لَكَ صَدَقَةٌ وَأَمْرُكَ بِالْمَعْرُوفِ وَنَهْيُكَ عَنِ الْمُنْكَرِ صَدَقَةٌ وَإِرْشَادُكَ الرَّجُلَ فِي أَرْضِ الضَّلاَلِ لَكَ صَدَقَةٌ وَبَصَرُكَ لِلرَّجُلِ الرَّدِيءِ الْبَصَرِ لَكَ صَدَقَةٌ وَإِمَاطَتُكَ الْحَجَرَ وَالشَّوْكَةَ وَالْعَظْمَ عَنِ الطَّرِيقِ لَكَ صَدَقَةٌ وَإِفْرَاغُكَ مِنْ دَلْوِكَ فِي دَلْوِ أَخِيكَ لَكَ صَدَقَةٌ \"\n\nعَنِ النَّبِيِّ صلى الله عليه وسلم قَالَ: \"ظِلُّ الْمُؤْمِنِ يَوْمَ الْقِيَامَةِ صَدَقَتُهُ\"\n\nرَسُولُ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ: \" كُلُّ امْرِئٍ فِي ظِلِّ صَدَقَتِهِ حَتَّى يُفْصَلَ بَيْنَ النَّاسِ \" أَوْ قَالَ: \" يُحْكَمَ بَيْنَ النَّاسِ \"",
             translation = "If one give in charity what equals one date-fruit from the honestly earned money and Allah accepts only the honestly earned money --Allah takes it in His right (hand) and then enlarges its reward for that person, as anyone of you brings up his baby horse, so much as that it becomes as big as a mountain.\n\nWhen a woman gives in charity some of the foodstuff (which she has in her house) without spoiling it, she will receive the reward for what she has spent, and her husband will receive the reward because of his earning, and the storekeeper will also have a reward similar to it. The reward of one will not decrease the reward of the others.\n\nYour putting some of the water from your bucket in your brother's bucket is sadaqa. Your removing stones, thorns and bones from people's path is sadaqa. Your guiding a man in a place where there are no guides is sadaqa.\n\nThe believer's shade on the day of resurrection will be his sadaqa.\n\nEvery person will be in the shade of his charity until the cases are decided among the people, or until judgment is passed between the people.",
             narrator = "Abu Huraira, Aisha, Abu Dharr, Marthad & Uqbah bin ‘Amir",
             reference = "Sahih Bukhari 1410, 1425, Jami` at-Tirmidhi 1956, Mishkat al-Masabih 1925, Musnad Ahmad 18039"
@@ -858,7 +858,7 @@ object HadithsData {
             chapterName = "Fasting & Charity (Sadaqa)",
             title = "The Gentle Creditor",
             description = "BEING EASY ON THOSE WHO OWE DEBT.",
-            arabicText = "مَاتَ رَجُلٌ فَقِيلَ لَهُ مَا كُنْتَ تَقُولُ؟ قَالَ كُنْتُ أُبَايِعُ النَّاسَ فَأَتَجَوَّزُ عَنِ الْمُوسِرِ وَأُخَفِّفُ عَنِ الْمُعْسِرِ فَقُبِلَ مِنْهُ... مَنْ أَنْظَرَ مُعْسِرًا كَانَ لَهُ بِكُلِّ يَوْمٍ صَدَقَةٌ... مَنْ أَنْظَرَ مُعْسِرًا أَوْ وَضَعَ عَنْهُ أَظَلَّهُ اللَّهُ فِي ظِلِّهِ",
+            arabicText = "النَّبِيَّ صلى الله عليه وسلم يَقُولُ \" مَاتَ رَجُلٌ، فَقِيلَ لَهُ قَالَ كُنْتُ أُبَايِعُ النَّاسَ، فَأَتَجَوَّزُ عَنِ الْمُوسِرِ، وَأُخَفِّفُ عَنِ الْمُعْسِرِ، فَغُفِرَ لَهُ \".\n\nعَنِ النَّبِيِّ صلى الله عليه وسلم قَالَ \" مَنْ أَنْظَرَ مُعْسِرًا كَانَ لَهُ بِكُلِّ يَوْمٍ صَدَقَةٌ وَمَنْ أَنْظَرَهُ بَعْدَ حِلِّهِ كَانَ لَهُ مِثْلُهُ فِي كُلِّ يَوْمٍ صَدَقَةٌ \"",
             translation = "A man died and entered Paradise, he was asked: 'What did you do?' he replied: 'I used to trade and give extra time to those who could not repay me, and be easy on them if they only paid me partially, and I would overlook some of what they owed me.'\n\nWhoever gives respite to one in difficulty, he will have the reward of Sadaqah (charity) for each day. And whoever gives him respite after the term has expired, he will have the reward of Sadaqah equal to the amount of the debt for each day.\n\nWhoever gives respite to one in difficulty, or waives (the debt) for him, Allah will shade him in His shade.\n\nWhoever would be pleased for Allah to save him from the hardships of the Day of Resurrection, let him give respite to one in financial difficulty or let him waive it for him.",
             narrator = "Huthayfah, Ibn Majah, Muslim",
             reference = "Sahih al-Bukhari 2391, Sunan Ibn Majah 2418, Sahih Muslim 3006, 1563"
@@ -880,7 +880,7 @@ object HadithsData {
             chapterName = "Daily Habits & Family Life",
             title = "Gratitude for Provision",
             description = "FORGIVENESS THROUGH DUA AFTER EATING AND WEARING CLOTHES",
-            arabicText = "مَنْ أَكَلَ طَعَامًا فَقَالَ الْحَمْدُ لِلَّهِ الَّذِي أَطْعَمَنِي هَذَا وَرَزَقَنِيهِ مِنْ غَيْرِ حَوْلٍ مِنِّي وَلَا قُوَّةٍ غُفِرَ لَهُ مَا تَقَدَّمَ مِنْ ذَنْبِهِ... وَمَنْ لَبِسَ ثَوْبًا فَقَالَ الْحَمْدُ لِلَّهِ الَّذِي كَسَانِي هَذَا وَرزَقَنِيهِ مِنْ غَيْرِ حَوْلٍ مِنِّي وَلَا قُوَّةٍ...",
+            arabicText = "أَنَّ رَسُولَ اللَّهِ صلى الله عليه وسلم قَالَ \" مَنْ أَكَلَ طَعَامًا ثُمَّ قَالَ الْحَمْدُ لِلَّهِ الَّذِي أَطْعَمَنِي هَذَا الطَّعَامَ وَرَزَقَنِيهِ مِنْ غَيْرِ حَوْلٍ مِنِّي وَلاَ قُوَّةٍ غُفِرَ لَهُ مَا تَقَدَّمَ مِنْ ذَنْبِهِ وَمَا تَأَخَّرَ وَمَنْ لَبِسَ ثَوْبًا فَقَالَ الْحَمْدُ لِلَّهِ الَّذِي كَسَانِي هَذَا الثَّوْبَ وَرَزَقَنِيهِ مِنْ غَيْرِ حَوْلٍ مِنِّي وَلاَ قُوَّةٍ غُفِرَ لَهُ مَا تَقَدَّمَ مِنْ ذَنْبِهِ وَمَا تَأَخَّرَ \" .\n\nقَالَ رَسُولُ اللَّهِ صلى الله عليه وسلم \" إِنَّ اللَّهَ لَيَرْضَى عَنِ الْعَبْدِ أَنْ يَأْكُلَ الأَكْلَةَ فَيَحْمَدَهُ عَلَيْهَا أَوْ يَشْرَبَ الشَّرْبَةَ فَيَحْمَدَهُ عَلَيْهَا \" .",
             translation = "If anyone eats food and then says:\n'Praise be to Allah Who has fed me with this food and provided me with it through no might and power on my part,' (Alhamdu lillahil-ladhi at'amani hadha wa razaqanihi min ghayri hawlin minni wa la quwwah) he will be forgiven his former and later sins.\n\nIf anyone puts on a garment and says:\n'Praise be to Allah Who has clothed me with this and provided me with it through no might and power on my part,' he will be forgiven his former and later sins.\n\nAllah is pleased with His servant who says: Al-Hamdu lillah while taking a morsel of food and while drinking.",
             narrator = "Mu'adh ibn Anas & Anas b. Malik",
             reference = "Sunan Abi Dawud 4023 (Graded Hasan by Shaykh Albaanee) & Sahih Muslim 2734"
@@ -902,7 +902,7 @@ object HadithsData {
             chapterName = "Daily Habits & Family Life",
             title = "The Striver at Home",
             description = "EARNING HALAL INCOME AND SPENDING ON FAMILY.",
-            arabicText = "إِنْ كَانَ خَرَجَ يَسْعَى عَلَى وَلَدِهِ صِغَارًا فَهُوَ فِي سَبِيلِ اللَّهِ وَإِنْ كَانَ خَرَجَ يَسْعَى عَلَى أَبَوَيْنِ شَيْخَيْنِ كَبِيرَيْنِ فَهُوَ فِي سَبِيلِ اللَّهِ... وَإِنْ كَانَ خَرَجَ رِيَاءً وَمُفَاخَرَةً فَهُوَ فِي سَبِيلِ الشَّيْطَانِ",
+            arabicText = "فَقَالَ رَسُولُ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ: «إِنْ كَانَ خَرَجَ يَسْعَى عَلَى وَلَدِهِ صِغَارًا فَهُوَ فِي سَبِيلِ اللَّهِ، وَإِنْ كَانَ خَرَجَ يَسْعَى عَلَى أَبَوَيْنِ شَيْخَيْنِ كَبِيرَيْنِ فَهُوَ فِي سَبِيلِ اللَّهِ، وَإِنْ كَانَ يَسْعَى عَلَى نَفْسِهِ يُعِفُّهَا فَهُوَ فِي سَبِيلِ اللَّهِ، وَإِنْ كَانَ خَرَجَ رِيَاءً وَمُفَاخَرَةً فَهُوَ فِي سَبِيلِ الشَّيْطَانِ»",
             translation = "If he is out earning a livelihood (to spend on his) children, then he is in the path of Allah, and if he is out striving to earn a livelihood (to spend on his) old parents, then he is in the path of Allah. If he is striving to earn a livelihood for himself so that he can abstain from begging then too he is in the path of Allah. However, if he is striving to earn a livelihood to boast and be proud and arrogant then he is in the path of the devil.",
             narrator = "Ka’b ibn Ujrah",
             reference = "Sahih At-Targhib wa At-Tarhib 1692"
@@ -990,7 +990,7 @@ object HadithsData {
             chapterName = "Knowledge & Gatherings",
             title = "The Divine Attributes",
             description = "KNOWING THE 99 NAMES OF ALLAH.",
-            arabicText = "إِنَّ لِلَّهِ تِسْعَةً وَتِسْعِينَ اسْمًا مِائَةً إِلَّا وَاحِدًا مَنْ أَحْصَاهَا دَخَلَ الْجَنَّةَ... مَنْ حَفِظَهَا دَخَلَ الْجَنَّةَ",
+            arabicText = "أَنَّ رَسُولَ اللَّهِ صلى الله عليه وسلم قَالَ \" إِنَّ لِلَّهِ تِسْعَةً وَتِسْعِينَ اسْمًا مِائَةً إِلاَّ وَاحِدًا مَنْ أَحْصَاهَا دَخَلَ الْجَنَّةَ \".\n\nلِلَّهِ تِسْعَةٌ وَتِسْعُونَ اسْمًا، مِائَةٌ إِلاَّ وَاحِدًا، لاَ يَحْفَظُهَا أَحَدٌ إِلاَّ دَخَلَ الْجَنَّةَ، وَهْوَ وَتْرٌ يُحِبُّ الْوَتْرَ \".",
             translation = "Allah has ninety-nine names, i.e. one-hundred minus one, and whoever knows (and believes/acts upon) them will go to Paradise.\n\nAllah is witr (one) and loves 'the witr' (odd numbers).",
             narrator = "Abu Huraira",
             reference = "Sahih al-Bukhari 2736 & 6410"
@@ -1034,7 +1034,7 @@ object HadithsData {
             chapterName = "The Provisions of a believer",
             title = "The Weight of a Qirat",
             description = "REWARDS FOR THE FUNERAL PRAYER.",
-            arabicText = "مَنْ صَلَّى عَلَى جِنَازَةٍ فَلَهُ قِيرَاطٌ وَمَنْ شَهِدَ دَفْنَهَا فَلَهُ قِيرَاطَانِ... الْقِيرَاطُ؟ مِثْلُ أُحُدٍ... مَا مِنْ مَيِّتٍ يُصَلِّي عَلَيْهِ أُمَّةٌ مِنَ الْمُسْلِمِينَ يَبْلُغُونَ مِائَةً كُلُّهُمْ يَشْفَعُونَ لَهُ إِلَّا شُفِّعُوا فِيهِ",
+            arabicText = "قَالَ رَسُولُ اللَّهِ ـ صلى الله عليه وسلم ـ \" مَنْ صَلَّى عَلَى جِنَازَةٍ فَلَهُ قِيرَاطٌ وَمَنْ شَهِدَ دَفْنَهَا فَلَهُ قِيرَاطَانِ \" . قَالَ: فَسُئِلَ نَبِيُّ اللَّهِ ـ صلى الله عليه وسلم ـ عَنِ الْقِيرَاطِ؟ فَقَالَ \" مِثْلُ أُحُدٍ \" .\n\nعَنْ عَائِشَةَ، عَنِ النَّبِيِّ صلى الله عليه وسلم قَالَ \" مَا مِنْ مَيِّتٍ يُصَلِّي عَلَيْهِ أُمَّةٌ مِنَ الْمُسْلِمِينَ يَبْلُغُونَ مِائَةً كُلُّهُمْ يَشْفَعُونَ لَهُ إِلاَّ شُفِّعُوا فِيهِ \"",
             translation = "Whoever offers the funeral prayer will have a reward of one Qirat and whoever attends the burial will have reward of two Qirat. The Prophet (ﷺ) was asked about the Qirat and he said: 'Like Uhud'.\n\nIf a company of Muslims numbering one hundred pray over a dead person, all of them interceding for him, their intercession for him will be accepted.",
             narrator = "Thawban & ‘A'isha",
             reference = "Sunan Ibn Majah Hadith 1540 & Sahih Muslim 947"
@@ -1078,7 +1078,7 @@ object HadithsData {
             chapterName = "The Provisions of a believer",
             title = "The Final Gift to a Believer",
             description = "WHAT HAPPENS WHEN 100 OR 40 PEOPLE PRAY.",
-            arabicText = "مَا مِنْ مَيِّتٍ يُصَلِّي عَلَيْهِ أُمَّةٌ مِنَ الْمُسْلِمِينَ يَبْلُغُونَ مِائَةً كُلُّهُمْ يَشْفَعُونَ لَهُ إِلَّا شُفِّعُوا فِيهِ... مَا مِنْ رَجُلٍ مُسْلِمٍ يَمُوتُ فَيَقُومُ عَلَى جَنَازَتِهِ أَرْبَعُونَ رَجُلًا لَا يُشْرِكُونَ بِاللَّهِ شَيْئًا إِلَّا شَفَّعَهُمُ اللَّهُ فِيهِ",
+            arabicText = "عَنِ النَّبِيِّ صلى الله عليه وسلم قَالَ \" مَا مِنْ مَيِّتٍ يُصَلِّي عَلَيْهِ أُمَّةٌ مِنَ الْمُسْلِمِينَ يَبْلُغُونَ مِائَةً كُلُّهُمْ يَشْفَعُونَ لَهُ إِلاَّ شُفِّعُوا فِيهِ \"\n\nسَمِعْتُ رَسُولَ اللَّهِ صلى الله عليه وسلم يَقُولُ \" مَا مِنْ رَجُلٍ مُسْلِمٍ يَمُوتُ فَيَقُومُ عَلَى جَنَازَتِهِ أَرْبَعُونَ رَجُلاً لاَ يُشْرِكُونَ بِاللَّهِ شَيْئًا إِلاَّ شَفَّعَهُمُ اللَّهُ فِيهِ \"",
             translation = "If a company of Muslims numbering one hundred pray over a dead person, all of them interceding for him, their intercession for him will be accepted.\n\nIf any Muslim dies and forty men who associate nothing with Allah stand over his prayer (they offer prayer over him), Allah will accept them as intercessors for him.",
             narrator = "'A'isha & Abdullah b. 'Abbas",
             reference = "Sahih Muslim 947 & 948"
