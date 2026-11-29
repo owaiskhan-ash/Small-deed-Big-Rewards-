@@ -27,3 +27,15 @@ local.properties
 *.pfx
 key.properties
 keystore.properties
+
+# Apple signing identities/profiles and private device exports.
+*.p8
+*.mobileprovision
+*.provisionprofile
+*.xcarchive/
+xcuserdata/
+*.xcuserstate
+/ios/DerivedData/
+/ios/private-export/
+*.ipa
+!/ios/installers/SmallDeeds-for-signing.ipa
