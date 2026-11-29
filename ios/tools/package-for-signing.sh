@@ -9,9 +9,17 @@ xcodebuild -project "$IOS/SmallDeeds.xcodeproj" -scheme SmallDeeds -configuratio
   -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath "$work/DerivedData" \
   CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO build
 app="$work/DerivedData/Build/Products/Release-iphoneos/SmallDeeds.app"
+fail() {
+  echo "$*" >&2
+  if [[ ${GITHUB_ACTIONS:-} == true ]]; then echo "::error::$*"; fi
+  exit 1
+}
 platform=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleSupportedPlatforms:0' "$app/Info.plist")
-[[ $platform == iPhoneOS && -x "$app/SmallDeeds" && -s "$app/Catalog.json" && ! -e "$app/embedded.mobileprovision" ]]
-xcrun lipo -verify_arch arm64 "$app/SmallDeeds"
+[[ $platform == iPhoneOS ]] || fail "Unexpected platform: $platform"
+[[ -x "$app/SmallDeeds" ]] || fail 'Missing device executable'
+[[ -s "$app/Catalog.json" ]] || fail 'Missing bundled catalog'
+[[ ! -e "$app/embedded.mobileprovision" ]] || fail 'Refusing to publish a device provisioning profile'
+xcrun lipo "$app/SmallDeeds" -verify_arch arm64 || fail 'Device binary does not contain arm64'
 mkdir -p "$work/Payload" "$IOS/installers"
 ditto --norsrc "$app" "$work/Payload/SmallDeeds.app"
 (cd "$work" && COPYFILE_DISABLE=1 /usr/bin/zip -qry "$work/SmallDeeds-for-signing.ipa" Payload)

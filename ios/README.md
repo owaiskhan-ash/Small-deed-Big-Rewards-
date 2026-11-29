@@ -28,6 +28,8 @@ This archives the real device target, exports for **Release Testing** (Ad Hoc), 
 
 On a Mac with Xcode, `ios/tools/package-for-signing.sh` builds **arm64 for `iphoneos`**, validates the platform, executable and bundled catalog, and packages `Payload/SmallDeeds.app` at **`ios/installers/SmallDeeds-for-signing.ipa`**. This is the only IPA path intended for public Git: it contains compiled code, **no device profile**, and is **not directly installable**. Use the signed export procedure above for an installer.
 
+The **Build iPhone package** GitHub Actions workflow tests the library and builds this same IPA on a Mac. It runs without Apple secrets. To save a new unsigned build in Git, run the workflow with **save_package** on a non-default branch, or include `[save-iphone-package]` in an iOS change's push commit message on that branch. Otherwise the IPA is a workflow artifact only. CI never signs or commits a private export.
+
 ### Maintain the reading library
 
 `app/src/main/java/com/example/data/HadithsData.kt` is the source of truth. Run `python3 ios/tools/sync_catalog.py` after editing it. `python3 ios/tools/sync_catalog.py --check` checks the committed snapshot; no Python or network access is required at app runtime. `ios/Tests/LibraryChecks.swift` exercises catalog decoding, daily selection, search, bookmarks and read-state persistence on a Mac.
