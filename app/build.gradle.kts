@@ -1,22 +1,3 @@
-import java.util.Base64
-
-// ---------------------------------------------------------------------------
-// Keystore bootstrap.
-//
-// CI may publish `debug.keystore.base64` as a secret; if so, materialise the
-// keystore once. Neither file is ever committed (see .gitignore).
-// ---------------------------------------------------------------------------
-val base64File = file("${rootDir}/debug.keystore.base64")
-val keystoreFile = file("${rootDir}/debug.keystore")
-if (base64File.exists() && !keystoreFile.exists()) {
-    try {
-        val base64Text = base64File.readText().replace("\\s".toRegex(), "")
-        keystoreFile.writeBytes(Base64.getDecoder().decode(base64Text))
-    } catch (e: Exception) {
-        println("Keystore decode error: ${e.message}")
-    }
-}
-
 plugins {
   alias(libs.plugins.android.application)
   alias(libs.plugins.kotlin.compose)
@@ -37,23 +18,27 @@ android {
     testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
   }
 
-  // -------------------------------------------------------------------------
-  // Signing.
-  //
-  //  release : uses the real upload keystore when KEYSTORE_PATH + the two
-  //            password env vars are present; falls back to a decoded
-  //            debug.keystore (loudly warned) for legacy CI; otherwise leaves
-  //            the artefact UNSIGNED so Play App Signing can sign it, instead
-  //            of failing the build outright on a clean checkout.
-  //  debug   : AGP's built-in debug config, which auto-creates
-  //            ~/.android/debug.keystore. No committed keystore required.
-  // -------------------------------------------------------------------------
+  // AI Studio manages its signer. Configure a project signer only when an
+  // upload keystore is supplied for a local/CI release; never fall back to debug.
   signingConfigs {
-    create("release") {
-      storeFile = keystoreFile
-      storePassword = "android"
-      keyAlias = "androiddebugkey"
-      keyPassword = "android"
+    val path = providers.environmentVariable("KEYSTORE_PATH").orNull
+    val alias = providers.environmentVariable("KEY_ALIAS").orNull
+    val storePass = providers.environmentVariable("STORE_PASSWORD").orNull
+    val keyPass = providers.environmentVariable("KEY_PASSWORD").orNull
+    if (listOf(path, alias, storePass, keyPass).any { it != null }) {
+      val uploadStore = rootProject.file(path ?: "my-upload-key.jks")
+      require(uploadStore.isFile) {
+        "Upload keystore not found. Set KEYSTORE_PATH to your registered upload keystore (not a .pem certificate)."
+      }
+      require(!storePass.isNullOrEmpty() && !keyPass.isNullOrEmpty()) {
+        "Manual upload signing requires both STORE_PASSWORD and KEY_PASSWORD in the build environment."
+      }
+      create("upload") {
+        storeFile = uploadStore
+        storePassword = storePass
+        keyAlias = alias ?: "upload"
+        keyPassword = keyPass
+      }
     }
   }
 
@@ -61,9 +46,12 @@ android {
     release {
       isMinifyEnabled = false
       proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
-      signingConfig = signingConfigs.getByName("release")
-    }
-    debug {
+      val upload = signingConfigs.findByName("upload")
+      if (upload != null) {
+        signingConfig = upload
+      } else {
+        logger.lifecycle("Release signing is left to the publisher. Without an external signer, the bundle is unsigned and cannot be uploaded to Play.")
+      }
     }
   }
   compileOptions {
